@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meeting Sign-In</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin-top: 16px; font-weight: 600; }
+    input[type="text"], input[type="email"] { width: 100%; padding: 8px; box-sizing: border-box; font-size: 16px; }
+    fieldset { margin-top: 16px; border: 1px solid #ccc; padding: 12px; }
+    legend { font-weight: 600; }
+    .radio-row { margin: 6px 0; }
+    button { margin-top: 20px; padding: 10px 20px; font-size: 16px; }
+    #status { margin-top: 16px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Meeting Sign-In</h1>
+
+  <form id="signin-form">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="agency">Agency</label>
+    <input type="text" id="agency" name="agency" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <fieldset>
+      <legend>Member status</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="status" value="Regular" required> Regular</label>
+      </div>
+      <div class="radio-row">
+        <label><input type="radio" name="status" value="Retired"> Retired</label>
+      </div>
+      <div class="radio-row">
+        <label><input type="radio" name="status" value="Associate"> Associate</label>
+      </div>
+      <div class="radio-row">
+        <label><input type="radio" name="status" value="Honorary"> Honorary</label>
+      </div>
+    </fieldset>
+
+    <button type="submit">Sign In</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    const form = document.getElementById('signin-form');
+    const statusEl = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = 'Submitting…';
+
+      const data = {
+        name: form.name.value.trim(),
+        agency: form.agency.value.trim(),
+        email: form.email.value.trim(),
+        status: form.status.value,
+      };
+
+      try {
+        const res = await fetch('REPLACE_WITH_YOUR_WORKER_URL', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error('bad response');
+        statusEl.textContent = 'Thanks — you are signed in.';
+        form.reset();
+      } catch (err) {
+        statusEl.textContent = 'Something went wrong. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>
