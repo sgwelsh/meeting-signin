@@ -20,13 +20,28 @@
 
   <form id="signin-form">
     <label for="name">Name</label>
-    <input type="text" id="name" name="name" required>
+    <input type="text" id="name" name="name" list="name-list" autocomplete="off" required>
+    <datalist id="name-list">
+      <option value="Dave Clemens">
+      <option value="Steve Welsh">
+      <option value="Cliff Robinson">
+    </datalist>
 
     <label for="agency">Agency</label>
-    <input type="text" id="agency" name="agency" required>
+    <input type="text" id="agency" name="agency" list="agency-list" autocomplete="off" required>
+    <datalist id="agency-list">
+      <option value="Robertson Fire">
+      <option value="Hazelwood Fire">
+      <option value="Cottleville Fire">
+    </datalist>
 
     <label for="email">Email</label>
-    <input type="email" id="email" name="email" required>
+    <input type="email" id="email" name="email" list="email-list" autocomplete="off" required>
+    <datalist id="email-list">
+      <option value="dclemens@rfpd.com">
+      <option value="sgwelsh@hazelwoodmo.org">
+      <option value="crobinson@cfpd.com">
+    </datalist>
 
     <fieldset>
       <legend>Member status</legend>
