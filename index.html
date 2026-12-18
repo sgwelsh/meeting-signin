@@ -78,7 +78,6 @@
       try {
         const res = await fetch(form.action, {
           method: 'POST',
-          headers: { 'Accept': 'application/json' },
           body: new FormData(form),
         });
         if (!res.ok) throw new Error('bad response');
