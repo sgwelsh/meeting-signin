@@ -19,7 +19,7 @@
 <body>
   <h1>Meeting Sign-In</h1>
 
-  <form id="signin-form" action="REPLACE_WITH_YOUR_FORMTANGO_ENDPOINT" method="POST">
+  <form id="signin-form" action="https://formtango.com/f/zj6qnrwbnf" method="POST">
     <label for="name">Name</label>
     <input type="text" id="name" name="name" list="name-list" autocomplete="off" required>
     <datalist id="name-list">
@@ -78,6 +78,7 @@
       try {
         const res = await fetch(form.action, {
           method: 'POST',
+          headers: { 'Accept': 'application/json' },
           body: new FormData(form),
         });
         if (!res.ok) throw new Error('bad response');
